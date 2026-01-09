@@ -1,0 +1,74 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node modules and logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Optional: comment out if you want to track lockfiles
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Build / bundler caches / outputs
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.vite/
+.rollup.cache/
+*.map
+
+# Temp / runtime files
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Python (if used for dev server)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Environment / secret files
+.env
+.env.local
+.env.*.local
+.envrc
+.secret
+
+# Archive / packaging
+*.tgz
+*.zip
+
+# Misc
+.cache-loader/
+*.swp
+*.swo
+
+# Windows thumbnail cache
+ehthumbs.db
+
+# OSX specific
+.DS_Store?
+.AppleDouble
+.LSOverride
