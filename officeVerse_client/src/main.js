@@ -21,8 +21,25 @@
 // new Phaser.Game(config);
             
 
-            import Game from "./game/Game";
+ //           import Game from "./game/Game";
 
-window.onload = () => {
-  new Game();
+//window.onload = () => {
+//  new Game();
+//};
+import * as Phaser from 'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.esm.js';
+import OfficeScene from './game/scenes/OfficeScene.js';
+
+const config = {
+    type: Phaser.AUTO,
+    width: 640,
+    height: 480,
+    physics: {
+        default: 'arcade',
+        arcade: {
+            debug: false
+        }
+    },
+    scene: [OfficeScene]
 };
+
+const game = new Phaser.Game(config);
