@@ -12,13 +12,14 @@ export default class PreloadScene extends Phaser.Scene {
     // ---------- TILEMAP ----------
     this.load.tilemapTiledJSON(
       "office_map",
-      "/assets/maps/office_map.json"
+      "assets/maps/office_map.json"
+      //"/assets/maps/office_map.json"
     );
 
     // ---------- TILESET IMAGE ----------
     this.load.image(
-      "tiles",
-      "/assets/tilesets/office_tileset.png"
+      "office_tiles",
+      "assets/tilesets/office_tileset.png"
     );
 
     // ---------- PLAYER SPRITES ----------

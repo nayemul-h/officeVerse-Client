@@ -1,7 +1,11 @@
 export default class Player {
   constructor(scene, x, y) {
-    this.sprite = scene.physics.add.sprite(x, y, "player");
+    this.sprite = scene.physics.add.sprite(x, y, "hacker",0);
     this.sprite.setCollideWorldBounds(true);
+    //this.sprite.setDepth(10);
+    //this.sprite.setSize(16, 20);
+    //this.sprite.setOffset(8, 12);
+
   }
 
   move(keys) {

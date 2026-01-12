@@ -3,48 +3,6 @@ import Phaser from "phaser";
 import Player from "../entities/Player";
 import { connectMovement, sendMovement } from "../../network/movementSocket";
 
-export default class OfficeScene extends Phaser.Scene {
-  constructor() {
-    super("OfficeScene");
-  }
-
-  create() {
-    // --- TILEMAP ---
-    const map = this.make.tilemap({ key: "office_map" });
-
-    // IMPORTANT: tileset name MUST match Tiled exactly
-    const tileset = map.addTilesetImage("Office_tileset", "tiles");
-
-    const floor = map.createLayer("floor", tileset);
-    const walls = map.createLayer("walls", tileset);
-    const furniture = map.createLayer("furniture", tileset);
-    const collision = map.createLayer("collision", tileset);
-
-    if (collision) {
-      collision.setCollisionByProperty({ collides: true });
-    }
-
-    // --- PLAYER ---
-    this.player = new Player(this, 200, 200);
-    this.physics.add.collider(this.player.sprite, collision);
-
-    // --- CAMERA ---
-    this.cameras.main.startFollow(this.player.sprite);
-    this.cameras.main.setBounds(
-      0,
-      0,
-      map.widthInPixels,
-      map.heightInPixels
-    );
-
-    // --- INPUT (WASD) ---
-    this.keys = this.input.keyboard.addKeys({
-      up: "W",
-      down: "S",
-      left: "A",
-      right: "D"
-    });
-
     // --- EXIT ZONE SETUP ---
     this.exitZones = this.physics.add.staticGroup();
 
@@ -101,107 +59,7 @@ export default class OfficeScene extends Phaser.Scene {
     });
   }
 } */
-/*
-import * as Phaser from 'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.esm.js';
-export default class OfficeScene extends Phaser.Scene {
-    constructor() {
-        super('OfficeScene');
-    }
 
-    preload() {
-        // Tileset & map
-        this.load.image('officeTiles', 'assets/tilesets/officeTiles.png');
-        this.load.tilemapTiledJSON('officeMap', 'assets/maps/officeMap.json');
-
-        // Player sprite sheet
-        this.load.spritesheet('hacker', 'assets/sprites/hacker.png', {
-            frameWidth: 32,
-            frameHeight: 32
-        });
-    }
-
-    create() {
-        // Create Tiled map
-        const map = this.make.tilemap({ key: 'officeMap' });
-        const tileset = map.addTilesetImage('officeTiles');
-        const floorLayer = map.createLayer('Floor', tileset, 0, 0);
-        const wallsLayer = map.createLayer('Walls', tileset, 0, 0);
-
-        wallsLayer.setCollisionByProperty({ collides: true });
-
-        // Add player
-        this.player = this.physics.add.sprite(100, 100, 'hacker', 0);
-        this.physics.add.collider(this.player, wallsLayer);
-        this.player.setCollideWorldBounds(true);
-
-        // Animations
-        this.anims.create({
-            key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 0, end: 3 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-left',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 4, end: 7 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-right',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 8, end: 11 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 12, end: 15 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'idle',
-            frames: [{ key: 'hacker', frame: 0 }],
-            frameRate: 1
-        });
-
-        // Input
-        this.cursors = this.input.keyboard.createCursorKeys();
-    }
-
-    update() {
-        const speed = 100;
-        this.player.body.setVelocity(0);
-
-        // Horizontal movement
-        if (this.cursors.left.isDown) {
-            this.player.body.setVelocityX(-speed);
-            this.player.anims.play('walk-left', true);
-        } else if (this.cursors.right.isDown) {
-            this.player.body.setVelocityX(speed);
-            this.player.anims.play('walk-right', true);
-        }
-
-        // Vertical movement
-        if (this.cursors.up.isDown) {
-            this.player.body.setVelocityY(-speed);
-            this.player.anims.play('walk-up', true);
-        } else if (this.cursors.down.isDown) {
-            this.player.body.setVelocityY(speed);
-            this.player.anims.play('walk-down', true);
-        }
-
-        // Idle
-        if (
-            !this.cursors.left.isDown &&
-            !this.cursors.right.isDown &&
-            !this.cursors.up.isDown &&
-            !this.cursors.down.isDown
-        ) {
-            this.player.anims.play('idle', true);
-        }
-    }
-} */
 
 import * as Phaser from 'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.esm.js';
 
@@ -219,99 +77,204 @@ export default class OfficeScene extends Phaser.Scene {
 
         // Player sprite
         this.load.spritesheet('hacker', 'assets/sprites/hacker.png', {
-            frameWidth: 32,
-            frameHeight: 32
-        });
+            frameWidth: 256, //256
+            frameHeight: 256
+        }); 
+        
     }
+    
 
     create() {
+        // Debug
+        console.log(this.textures.exists('hacker'));
+        console.log('TEST START');
+        
+
         // Create Tiled map
-        const map = this.make.tilemap({ key: 'office_map' });
+        const office_map = this.make.tilemap({ key: 'office_map' });
 
         // Match the tileset name in Tiled
-        const tileset = map.addTilesetImage('office_tiles');
+        const office_tileset = office_map.addTilesetImage('office_tileset','office_tileset');
 
         // Layer names must exactly match Tiled
-        const floorLayer = map.createLayer('floor', tileset, 0, 0);
-        const wallsLayer = map.createLayer('walls', tileset, 0, 0);
+        const floor = office_map.createLayer('floor', office_tileset, 0, 0);
+        const wall = office_map.createLayer('wall', office_tileset, 0, 0);
+        const furniture = office_map.createLayer("furniture", office_tileset);
+        //furniture.setDepth(100);
+        const collision = office_map.createLayer("collision", office_tileset);
 
-        // Enable collisions on tiles with property 'collides: true'
-        wallsLayer.setCollisionByProperty({ collides: true });
+        // Enable collision tiles
+        collision.setCollisionByProperty({ collides: true });
+
+        // fixes gray box
+        collision.setVisible(false)
 
         // Add player
-        this.player = this.physics.add.sprite(100, 100, 'hacker', 0);
-        this.physics.add.collider(this.player, wallsLayer);
+
+        this.player = this.physics.add.sprite(320, 240, 'hacker', 0);
+
+        // 🔴 FORCE A VISIBLE FRAME
+        //this.player.setFrame(0);
+        this.player.setScale(0.25);
+        //this.player.setOrigin(0.5, 1);
+        // 🔑 SHRINK BODY TO FEET AREA
+        //this.player.body.setSize(80, 90); ///90
+        //this.player.body.setOffset(88, 166); //166
+        this.player.setDepth(1000);
         this.player.setCollideWorldBounds(true);
+       
+        this.physics.add.collider(this.player, collision);
+
+        // Camera follow player
+        this.cameras.main.startFollow(this.player);
+        this.cameras.main.setBounds(
+        0,
+        0,
+        office_map.widthInPixels,
+        office_map.heightInPixels
+    );
+
+        // FORCE-disable body debug
+        this.player.body.debugShowBody = false;
+        this.player.body.debugShowVelocity = false;
+
+        // camera 
+
 
         // Animations
         this.createAnimations();
 
         // Input
         this.cursors = this.input.keyboard.createCursorKeys();
+
+        // creates idle animation
+        this.player.anims.play('idle', true);
+        
     }
 
-    createAnimations() {
-        this.anims.create({
-            key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 0, end: 3 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-left',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 4, end: 7 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-right',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 8, end: 11 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('hacker', { start: 12, end: 15 }),
-            frameRate: 8,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'idle',
-            frames: [{ key: 'hacker', frame: 0 }],
-            frameRate: 1
-        });
-    }
+   
+createAnimations() {
+  // DOWN (front)
+  this.anims.create({
+    key: 'walk-down',
+    frames: this.anims.generateFrameNumbers('hacker', {
+      start: 0,
+      end: 3
+    }),
+    frameRate: 8,
+    repeat: -1
+  });
 
-    update() {
-        const speed = 100;
-        this.player.body.setVelocity(0);
+  // LEFT
+  this.anims.create({
+    key: 'walk-left',
+    frames: this.anims.generateFrameNumbers('hacker', {
+      start: 4,
+      end: 7
+    }),
+    frameRate: 8,
+    repeat: -1
+  });
 
-        // Horizontal movement
-        if (this.cursors.left.isDown) {
-            this.player.body.setVelocityX(-speed);
-            this.player.anims.play('walk-left', true);
-        } else if (this.cursors.right.isDown) {
-            this.player.body.setVelocityX(speed);
-            this.player.anims.play('walk-right', true);
-        }
+  // RIGHT
+  this.anims.create({
+    key: 'walk-right',
+    frames: this.anims.generateFrameNumbers('hacker', {
+      start: 8,
+      end: 11
+    }),
+    frameRate: 8,
+    repeat: -1
+  });
 
-        // Vertical movement
-        if (this.cursors.up.isDown) {
-            this.player.body.setVelocityY(-speed);
-            this.player.anims.play('walk-up', true);
-        } else if (this.cursors.down.isDown) {
-            this.player.body.setVelocityY(speed);
-            this.player.anims.play('walk-down', true);
-        }
+  // UP (back)
+  this.anims.create({
+    key: 'walk-up',
+    frames: this.anims.generateFrameNumbers('hacker', {
+      start: 12,
+      end: 15
+    }),
+    frameRate: 8,
+    repeat: -1
+  });
 
-        // Idle
-        if (
-            !this.cursors.left.isDown &&
-            !this.cursors.right.isDown &&
-            !this.cursors.up.isDown &&
-            !this.cursors.down.isDown
-        ) {
-            this.player.anims.play('idle', true);
-        }
-    }
+  // IDLE (front-facing, VISIBLE)
+  this.anims.create({
+    key: 'idle',
+    frames: [{ key: 'hacker', frame: 1 }],
+    frameRate: 1
+  });
+}
+
+
+
+/*update() {
+  const speed = 120;
+  const body = this.player.body;
+
+  body.setVelocity(0);
+
+  let anim = 'idle'; // idle-down
+
+  if (this.cursors.left.isDown) {
+    body.setVelocityX(-speed);
+    this.player.anims.play('walk-left', true);
+  }
+  else if (this.cursors.right.isDown) {
+    body.setVelocityX(speed);
+    this.player.anims.play('walk-right', true);
+  }
+  else if (this.cursors.up.isDown) {
+    body.setVelocityY(-speed);
+    this.player.anims.play('walk-up', true);
+  }
+  else if (this.cursors.down.isDown) {
+    body.setVelocityY(speed);
+    this.player.anims.play('walk-down', true);
+  }
+  //else {
+    // 🔴 IDLE FRAME ALWAYS RENDERED
+  //  this.player.anims.play('idle', true);
+  //}
+
+   if (this.player.anims.currentAnim?.key !== anim) {
+    this.player.anims.play(anim, true);
+  } 
+} */
+
+update() {
+  const speed = 120;
+  const body = this.player.body;
+
+  body.setVelocity(0);
+
+  let anim = 'idle';
+
+  if (this.cursors.left.isDown) {
+    body.setVelocityX(-speed);
+    this.player.setFlipX(false);
+    anim = 'walk-left';
+  }
+  else if (this.cursors.right.isDown) {
+    body.setVelocityX(speed);
+    this.player.setFlipX(true); // 🔑 FIX
+    anim = 'walk-left';
+  }
+  else if (this.cursors.up.isDown) {
+    body.setVelocityY(-speed);
+    anim = 'walk-up';
+  }
+  else if (this.cursors.down.isDown) {
+    body.setVelocityY(speed);
+    anim = 'walk-down';
+  }
+
+  if (this.player.anims.currentAnim?.key !== anim) {
+    this.player.anims.play(anim, true);
+  }
+
+  this.player.setDepth(this.player.y);
+}
+
+
 }
