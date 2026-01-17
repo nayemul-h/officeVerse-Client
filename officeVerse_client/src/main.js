@@ -31,15 +31,15 @@ import OfficeScene from './game/scenes/OfficeScene.js';
 
 const config = {
     type: Phaser.AUTO,
-    width: 640,
-    height: 480,
+    width: 900, //640
+    height: 600, //480
     physics: {
         default: 'arcade',
         arcade: {
             debug: false
         }
     },
-    scene: [OfficeScene]
+    scene:[OfficeScene]  // [OfficeScene]
 };
 
 const game = new Phaser.Game(config);
