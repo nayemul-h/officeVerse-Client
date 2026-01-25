@@ -65,11 +65,11 @@ export default class TileMapLoader {
 
   load() {
     const map = this.scene.make.tilemap({
-      key: 'office-map'
+      key: 'office_map'
     });
 
     const tileset = map.addTilesetImage(
-      'office_tileset', // MUST match tileset name in Tiled
+      'Modern_Office_32x32', // MUST match tileset name in Tiled
       'office-tiles'
     );
 

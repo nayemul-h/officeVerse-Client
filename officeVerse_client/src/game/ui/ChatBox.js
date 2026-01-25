@@ -10,14 +10,14 @@ export default class ChatBox {
       height,
       0x000000,
       0.6
-    ).setOrigin(0).setScrollFactor(0);
+    ).setOrigin(0).setScrollFactor(0).setDepth(10000);
 
     // Text display
     this.text = scene.add.text(x + 10, y + 10, '', {
       fontSize: '14px',
-      color: '#ffffff',
+      color: '#e5e7eb',
       wordWrap: { width: width - 20 }
-    }).setScrollFactor(0);
+    }).setScrollFactor(0).setDepth(10001);
 
     this.messages = [];
   }

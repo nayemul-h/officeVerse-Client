@@ -1,4 +1,6 @@
-import Phaser from "phaser";
+// Use this import everywhere
+import * as Phaser from 'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.esm.js';
+
 
 import ChatBox from "../ui/ChatBox.js";
 import PlayerList from "../ui/PlayerList.js";
@@ -29,7 +31,14 @@ export default class UIScene extends Phaser.Scene {
     if (this.map && this.player) {
       this.miniMap = new MiniMap(this, this.map);
       this.miniMap.follow(this.player);
+      // Player dot
+      this.miniMap.addPlayerDot(this.player);
     }
+
+    // Black Screen remedy
+    this.cameras.main.setScroll(0, 0);
+    this.cameras.main.setBackgroundColor('rgba(0,0,0,0)');
+
 
     // --- UI TOGGLE KEYS ---
     this.input.keyboard.on("keydown-T", () => {

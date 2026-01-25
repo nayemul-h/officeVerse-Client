@@ -1,8 +1,9 @@
-import Phaser from "phaser";
+import * as Phaser from 'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.esm.js';
 
 import BootScene from "./scenes/BootScene.js";
 import PreloadScene from "./scenes/PreloadScene.js";
 import OfficeScene from "./scenes/OfficeScene.js";
+import UIScene from './scenes/UIScene.js';
 
 import LauncherScene from "./launcher/LauncherScene.js";
 import LoginScene from "./launcher/LoginScene.js";

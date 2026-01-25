@@ -22,7 +22,9 @@ export default class PreloadScene extends Phaser.Scene {
     ================================= */
     this.load.image(
       "office_tileset",
-      "assets/tilesets/office_tileset.png"
+      "assets/tilesets/office_tileset.png",
+      "office_tileset2",
+      "assets/tilesets/office_tileset2.png"
     );
 
     /* ================================
